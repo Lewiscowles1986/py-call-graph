@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>output.Output — Base class for all output modules &#8212; Python Call Graph 2.1.6 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=514cf933" />
     <link rel="stylesheet" href="../_static/style.css" type="text/css" />
     
@@ -200,18 +200,18 @@ common case stays readable.</p>
 <h2>Writing your own output<a class="headerlink" href="#writing-your-own-output" title="Link to this heading">¶</a></h2>
 <p>Subclass <a class="reference internal" href="#pycallgraph.output.Output" title="pycallgraph.output.Output"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycallgraph.output.Output</span></code></a>, implement <code class="docutils literal notranslate"><span class="pre">done()</span></code>, and pass an
 instance to <a class="reference internal" href="pycallgraph.html#pycallgraph.PyCallGraph" title="pycallgraph.PyCallGraph"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycallgraph.PyCallGraph</span></code></a> (or to the <code class="docutils literal notranslate"><span class="pre">trace</span></code> decorator):</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">pycallgraph</span> <span class="kn">import</span> <span class="n">PyCallGraph</span>
-<span class="kn">from</span> <span class="nn">pycallgraph.output</span> <span class="kn">import</span> <span class="n">Output</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pycallgraph</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyCallGraph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pycallgraph.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">Output</span>
 
 
-<span class="k">class</span> <span class="nc">LengthOutput</span><span class="p">(</span><span class="n">Output</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LengthOutput</span><span class="p">(</span><span class="n">Output</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39;Print how many functions were traced.&#39;&#39;&#39;</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">Output</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">done</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">done</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="s1">&#39;traced </span><span class="si">{0}</span><span class="s1"> functions&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
             <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">processor</span><span class="o">.</span><span class="n">call_dict</span><span class="p">)))</span>
 
